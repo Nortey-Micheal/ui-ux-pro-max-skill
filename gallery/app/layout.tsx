@@ -3,8 +3,8 @@ import { Providers } from "./providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Style Gallery — UI/UX Pro Max",
-  description: "Browse and explore 67 UI styles with live previews, color palettes, and implementation details.",
+  title: "HeroLab — Premium Hero Template System",
+  description: "Explore eight responsive, production-ready hero experiences inspired by the UI/UX Pro Max design library.",
 };
 
 export default function RootLayout({
@@ -13,7 +13,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="bg-[#11110f]" suppressHydrationWarning>
       <body className="min-h-screen antialiased">
         <Providers>{children}</Providers>
       </body>
