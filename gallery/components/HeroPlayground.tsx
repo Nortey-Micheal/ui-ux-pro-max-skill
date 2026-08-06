@@ -42,9 +42,11 @@ function BrandLockup() {
   )
 }
 
-function Header() {
+function Header({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () => void }) {
+  const [isPublished, setIsPublished] = useState(false)
+
   return (
-    <header className="playground-header">
+    <header className={`playground-header ${isDark ? "is-dark" : "is-light"}`}>
       <BrandLockup />
       <div className="header-center" aria-label="Current mode">
         <Command aria-hidden="true" />
@@ -53,11 +55,11 @@ function Header() {
         <span className="header-dim">Preview</span>
       </div>
       <div className="header-actions">
-        <button type="button" aria-label="Toggle theme">
-          <Moon aria-hidden="true" />
+        <button type="button" aria-label="Toggle theme" aria-pressed={!isDark} onClick={onToggleTheme}>
+          {isDark ? <Moon aria-hidden="true" /> : <Sun aria-hidden="true" />}
         </button>
-        <button type="button" className="publish-button">
-          Publish <span>⌘ ↵</span>
+        <button type="button" className={`publish-button ${isPublished ? "is-published" : ""}`} onClick={() => setIsPublished(true)}>
+          {isPublished ? "Published" : "Publish"} <span>⌘ ↵</span>
         </button>
       </div>
     </header>
@@ -128,10 +130,11 @@ function MobileSelector({ selected, onSelect }: { selected: HeroType; onSelect: 
 
 export function HeroPlayground() {
   const [selected, setSelected] = useState<HeroType>("cinematic")
+  const [isDark, setIsDark] = useState(true)
 
   return (
-    <div className="playground">
-      <Header />
+    <div className={`playground ${isDark ? "theme-dark" : "theme-light"}`}>
+      <Header isDark={isDark} onToggleTheme={() => setIsDark((value) => !value)} />
       <MobileSelector selected={selected} onSelect={setSelected} />
       <main className="playground-main">
         <HeroSelector selected={selected} onSelect={setSelected} />
